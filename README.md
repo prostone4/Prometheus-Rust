@@ -17,6 +17,8 @@
 [Prometheus](https://github.com/prometheus-lua/Prometheus), the original
 pure-Lua obfuscator by Elias Oelschner, converted to Rust by **LeakD**.
 
+Site: [leakd.fr](https://leakd.fr)
+
 The obfuscation pipeline follows Prometheus: AST transformations, register VM
 virtualization, control-flow flattening, constant encryption and the rest of
 the Lua-specific passes. The output format and step semantics match the Lua
