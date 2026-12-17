@@ -6,7 +6,8 @@
 
 <p>
   <strong>Rust port of the Prometheus Lua obfuscator</strong><br>
-  Lua 5.1 &bull; Luau &bull; Register VM &bull; Control Flow Flattening &bull; String Encryption
+  Lua 5.1 &bull; Luau &bull; Register VM &bull; Control Flow Flattening &bull; String Encryption<br>
+  <strong>Version 1.1</strong>
 </p>
 
 </div>
@@ -23,6 +24,8 @@ The obfuscation pipeline follows Prometheus: AST transformations, register VM
 virtualization, control-flow flattening, constant encryption and the rest of
 the Lua-specific passes. The output format and step semantics match the Lua
 reference.
+
+Version 1.1 introduces a reworked VM for better performance.
 
 > Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Prometheus
 
@@ -125,39 +128,74 @@ print("deobf baby ez ")
 ### Obfuscated output
 
 `out/script.strong.luau` is the same script obfuscated with `--preset Strong --seed 42`
-(99,706 bytes, 30,666% of the source). It runs on Lua 5.1, LuaJIT and Luau and
+(43,585 bytes, 17,717% of the source). It runs on Lua 5.1, LuaJIT and Luau and
 prints `deobf baby ez `.
 
 ---
 
 ## Benchmark
 
-Obfuscation time, Rust (`leakD-rs.exe`) against the Lua reference
-(`Prometheus/cli.lua`), measured on the `Medium` and `Strong` presets only.
-Median wall clock over 5 runs per file and preset.
+Obfuscation-time comparison of the full CLI (parse, transform, emit, write):
+PrometheusRust (`leakD-rs.exe`, seed 1) against the Lua reference
+(`Prometheus/cli.lua`, Lua 5.1). Each entry is the median of 3 interleaved
+alternating runs (ABBA) over 6 scripts per preset (the benchmark chunk plus the
+five small test scripts). Lower time is better; speedup is Lua / Rust.
 
-![Obfuscation time: Rust vs Lua](assets/bench-obfuscation.png)
+![Obfuscation-time speedup: Rust vs Lua](assets/bench-obfuscation.png)
 
-| preset | file | Rust | Lua | speedup |
-|---|---|---:|---:|---:|
-| Medium | script.lua | 0.13 s | 1.59 s | 12.4x |
-| Medium | primes.lua | 0.14 s | 1.76 s | 12.7x |
-| Medium | matrix.lua | 0.21 s | 1.53 s | 7.3x |
-| Medium | state-machine.lua | 0.10 s | 1.29 s | 13.5x |
-| Medium | closures.lua | 0.09 s | 1.01 s | 11.1x |
-| Strong | script.lua | 0.08 s | 1.36 s | 16.1x |
-| Strong | primes.lua | 0.08 s | 1.29 s | 16.5x |
-| Strong | matrix.lua | 0.12 s | 1.67 s | 14.4x |
-| Strong | state-machine.lua | 0.10 s | 1.53 s | 16.1x |
-| Strong | closures.lua | 0.17 s | 2.38 s | 14.3x |
+### Comparison scores by preset (sorted by geometric-mean speedup)
 
-Raw numbers: `assets/bench-obfuscation.json`. The Rust binary finishes in
-0.08–0.21 s where the Lua reference takes 1.0–2.4 s, a speedup of 7.3x to
-16.5x on these files. The full four-preset comparison is in the repository under
-`reports/bench.md` (8.69x Minify, 2.05x Weak, 13.45x Medium, 17.00x Strong on
-the corpus totals).
+| preset | files | PrometheusRust total (ms) | Prometheus Lua total (ms) | speedup geomean | speedup total | wins | speedup range |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Strong | 6 | 472.963 | 9360.154 | **20.24x** | 19.79x | 6/6 | 18.09x-22.94x |
+| Medium | 6 | 443.026 | 7164.327 | **16.10x** | 16.17x | 6/6 | 15.61x-16.74x |
+| Minify | 6 | 37.886 | 346.274 | **9.16x** | 9.14x | 6/6 | 8.61x-9.62x |
+| Vmify | 6 | 162.759 | 1602.400 | **9.04x** | 9.85x | 6/6 | 6.51x-13.82x |
+| Weak | 6 | 230.869 | 721.765 | **3.03x** | 3.13x | 6/6 | 2.60x-3.96x |
+| Cff | 6 | 157.945 | 480.243 | **2.99x** | 3.04x | 6/6 | 2.75x-3.51x |
 
----
+**Overall score: 7.91x geometric-mean speedup, 13.07x on summed time, 36/36 wins against Prometheus Lua.**
+
+### Per-file results (sorted by preset order, then file name)
+
+| preset | file | PrometheusRust (ms) | Prometheus Lua (ms) | speedup | size ratio (Rust/Lua) |
+|---|---|---:|---:|---:|---:|
+| Minify | closures.lua | 6.901 | 61.107 | **8.86x** | 1.754x |
+| Minify | leakD-benchmark.lua | 7.203 | 63.880 | **8.87x** | 1.441x |
+| Minify | matrix.lua | 5.901 | 56.481 | **9.57x** | 1.595x |
+| Minify | primes.lua | 6.535 | 56.277 | **8.61x** | 1.726x |
+| Minify | script.lua | 5.468 | 52.607 | **9.62x** | 1.302x |
+| Minify | state-machine.lua | 5.878 | 55.922 | **9.51x** | 1.511x |
+| Weak | closures.lua | 35.565 | 109.439 | **3.08x** | 6.534x |
+| Weak | leakD-benchmark.lua | 52.757 | 208.653 | **3.96x** | 3.834x |
+| Weak | matrix.lua | 40.744 | 112.913 | **2.77x** | 6.668x |
+| Weak | primes.lua | 32.659 | 100.257 | **3.07x** | 5.836x |
+| Weak | script.lua | 32.112 | 83.424 | **2.60x** | 7.567x |
+| Weak | state-machine.lua | 37.032 | 107.079 | **2.89x** | 6.571x |
+| Cff | closures.lua | 22.872 | 66.621 | **2.91x** | 9.324x |
+| Cff | leakD-benchmark.lua | 38.428 | 134.833 | **3.51x** | 3.894x |
+| Cff | matrix.lua | 27.421 | 75.497 | **2.75x** | 8.837x |
+| Cff | primes.lua | 23.414 | 69.484 | **2.97x** | 7.523x |
+| Cff | script.lua | 20.178 | 59.318 | **2.94x** | 13.657x |
+| Cff | state-machine.lua | 25.632 | 74.490 | **2.91x** | 9.378x |
+| Vmify | closures.lua | 22.295 | 178.481 | **8.01x** | 1.731x |
+| Vmify | leakD-benchmark.lua | 40.528 | 560.217 | **13.82x** | 0.926x |
+| Vmify | matrix.lua | 29.011 | 295.312 | **10.18x** | 1.276x |
+| Vmify | primes.lua | 22.968 | 180.154 | **7.84x** | 1.683x |
+| Vmify | script.lua | 22.205 | 144.542 | **6.51x** | 2.010x |
+| Vmify | state-machine.lua | 25.752 | 243.694 | **9.46x** | 1.419x |
+| Medium | closures.lua | 55.230 | 892.691 | **16.16x** | 0.477x |
+| Medium | leakD-benchmark.lua | 129.755 | 2172.326 | **16.74x** | 0.389x |
+| Medium | matrix.lua | 81.239 | 1268.050 | **15.61x** | 0.440x |
+| Medium | primes.lua | 56.690 | 917.615 | **16.19x** | 0.472x |
+| Medium | script.lua | 49.348 | 792.005 | **16.05x** | 0.509x |
+| Medium | state-machine.lua | 70.764 | 1121.640 | **15.85x** | 0.450x |
+| Strong | closures.lua | 58.627 | 1258.346 | **21.46x** | 0.367x |
+| Strong | leakD-benchmark.lua | 140.471 | 2540.650 | **18.09x** | 0.392x |
+| Strong | matrix.lua | 85.280 | 1657.929 | **19.44x** | 0.397x |
+| Strong | primes.lua | 61.988 | 1272.286 | **20.52x** | 0.361x |
+| Strong | script.lua | 50.387 | 1156.088 | **22.94x** | 0.369x |
+| Strong | state-machine.lua | 76.210 | 1474.855 | **19.35x** | 0.406x |
 
 ## License and attribution
 

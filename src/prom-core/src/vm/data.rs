@@ -54,27 +54,22 @@ fn list_table(tables: &mut Vec<Table>, regs: &[i64]) -> usize {
     push_table(tables, table)
 }
 
-fn pair_table(tables: &mut Vec<Table>, first: i64, second: Val) -> usize {
-    let mut table = Table::default();
-    table.entries.insert(1, num_val(first));
-    table.entries.insert(2, second);
-    push_table(tables, table)
-}
-
 fn proto_table(tables: &mut Vec<Table>, proto: &Proto, layout: &Layout) -> usize {
     let mut code_entries: Vec<usize> = Vec::new();
     let mut last_line = 0u32;
     for ins in &proto.code {
         let mut encoded = Table::default();
-        if ins.line != 0 && ins.line != last_line {
-            encoded
-                .entries
-                .insert(layout.fields.iline, num_val(ins.line as i64));
+        let line_changed = ins.line != 0 && ins.line != last_line;
+        if line_changed {
             last_line = ins.line;
         }
         for (slot, arg) in layout.encode(ins) {
             let value = match arg {
-                Arg::N(v) => num_val(v),
+                Arg::N(v) => num_val(if slot == 1 && line_changed {
+                    -(v + layout.line_base * ins.line as i64)
+                } else {
+                    v
+                }),
                 Arg::L(regs) => {
                     let idx = list_table(tables, &regs);
                     Val::Ref(idx)
@@ -117,34 +112,34 @@ fn proto_table(tables: &mut Vec<Table>, proto: &Proto, layout: &Layout) -> usize
         Some(push_table(tables, constants_table))
     };
 
-    let mut captures_entries: Vec<usize> = Vec::new();
-    for (kind, index) in &proto.captures {
-        captures_entries.push(pair_table(tables, *kind as i64, num_val(*index as i64)));
-    }
-    let captures = if captures_entries.is_empty() {
+    let captures = if proto.captures.is_empty() {
         None
     } else {
         let mut captures_table = Table::default();
-        for (i, idx) in captures_entries.iter().enumerate() {
-            captures_table.entries.insert(i as i64 + 1, Val::Ref(*idx));
+        for (i, (kind, index)) in proto.captures.iter().enumerate() {
+            debug_assert!(*index > 0, "capture index must be positive");
+            let value = if *kind == 0 {
+                *index as i64
+            } else {
+                -(*index as i64)
+            };
+            captures_table.entries.insert(i as i64 + 1, num_val(value));
         }
         Some(push_table(tables, captures_table))
     };
 
-    let mut params_entries: Vec<usize> = Vec::new();
-    for (register, captured) in &proto.params {
-        params_entries.push(pair_table(
-            tables,
-            *register as i64,
-            Val::Scalar(KConst::Bool(*captured)),
-        ));
-    }
-    let params = if params_entries.is_empty() {
+    let params = if proto.params.is_empty() {
         None
     } else {
         let mut params_table = Table::default();
-        for (i, idx) in params_entries.iter().enumerate() {
-            params_table.entries.insert(i as i64 + 1, Val::Ref(*idx));
+        for (i, (register, captured)) in proto.params.iter().enumerate() {
+            debug_assert!(*register > 0, "parameter register must be positive");
+            let value = if *captured {
+                -(*register as i64)
+            } else {
+                *register as i64
+            };
+            params_table.entries.insert(i as i64 + 1, num_val(value));
         }
         Some(push_table(tables, params_table))
     };

@@ -1,77 +1,843 @@
 {
- "runs": 5,
- "method": "median wall clock over 5 runs per file and preset",
- "files": [
-  "script.lua",
-  "primes.lua",
-  "matrix.lua",
-  "state-machine.lua",
-  "closures.lua"
+ "method": "interleaved alternating CLI runs, median of samples, Lua 5.1, seed 1 for Rust",
+ "binary": "C:\\Users\\prostone\\Desktop\\Projet\\prometheusRust\\prometheus-rs\\target\\release\\leakD-rs.exe",
+ "reference": "C:\\Users\\prostone\\Desktop\\Projet\\prometheusRust\\Prometheus",
+ "overall": {
+  "rows": 36,
+  "presets": 6,
+  "files": 6,
+  "samples": 3,
+  "rust_total_ms": 1505.448,
+  "lua_total_ms": 19675.163,
+  "speedup_geomean": 7.91,
+  "speedup_total": 13.07,
+  "rust_wins": 36,
+  "size_ratio_geomean": 1.641
+ },
+ "presets": [
+  {
+   "preset": "Strong",
+   "files": 6,
+   "rust_total_ms": 472.963,
+   "lua_total_ms": 9360.154,
+   "speedup_geomean": 20.24,
+   "speedup_total": 19.79,
+   "wins": 6,
+   "speedup_min": 18.09,
+   "speedup_max": 22.94
+  },
+  {
+   "preset": "Medium",
+   "files": 6,
+   "rust_total_ms": 443.026,
+   "lua_total_ms": 7164.327,
+   "speedup_geomean": 16.1,
+   "speedup_total": 16.17,
+   "wins": 6,
+   "speedup_min": 15.61,
+   "speedup_max": 16.74
+  },
+  {
+   "preset": "Minify",
+   "files": 6,
+   "rust_total_ms": 37.886,
+   "lua_total_ms": 346.274,
+   "speedup_geomean": 9.16,
+   "speedup_total": 9.14,
+   "wins": 6,
+   "speedup_min": 8.61,
+   "speedup_max": 9.62
+  },
+  {
+   "preset": "Vmify",
+   "files": 6,
+   "rust_total_ms": 162.759,
+   "lua_total_ms": 1602.4,
+   "speedup_geomean": 9.04,
+   "speedup_total": 9.85,
+   "wins": 6,
+   "speedup_min": 6.51,
+   "speedup_max": 13.82
+  },
+  {
+   "preset": "Weak",
+   "files": 6,
+   "rust_total_ms": 230.869,
+   "lua_total_ms": 721.765,
+   "speedup_geomean": 3.03,
+   "speedup_total": 3.13,
+   "wins": 6,
+   "speedup_min": 2.6,
+   "speedup_max": 3.96
+  },
+  {
+   "preset": "Cff",
+   "files": 6,
+   "rust_total_ms": 157.945,
+   "lua_total_ms": 480.243,
+   "speedup_geomean": 2.99,
+   "speedup_total": 3.04,
+   "wins": 6,
+   "speedup_min": 2.75,
+   "speedup_max": 3.51
+  }
  ],
- "presets": {
-  "Medium": [
-   {
-    "file": "script.lua",
-    "rust": 0.1282,
-    "lua": 1.5871,
-    "speedup": 12.38
-   },
-   {
-    "file": "primes.lua",
-    "rust": 0.1388,
-    "lua": 1.7565,
-    "speedup": 12.66
-   },
-   {
-    "file": "matrix.lua",
-    "rust": 0.2106,
-    "lua": 1.5283,
-    "speedup": 7.26
-   },
-   {
-    "file": "state-machine.lua",
-    "rust": 0.0956,
-    "lua": 1.2942,
-    "speedup": 13.54
-   },
-   {
-    "file": "closures.lua",
-    "rust": 0.0905,
-    "lua": 1.0066,
-    "speedup": 11.12
-   }
-  ],
-  "Strong": [
-   {
-    "file": "script.lua",
-    "rust": 0.0844,
-    "lua": 1.3553,
-    "speedup": 16.05
-   },
-   {
-    "file": "primes.lua",
-    "rust": 0.0783,
-    "lua": 1.2927,
-    "speedup": 16.51
-   },
-   {
-    "file": "matrix.lua",
-    "rust": 0.1162,
-    "lua": 1.6684,
-    "speedup": 14.36
-   },
-   {
-    "file": "state-machine.lua",
-    "rust": 0.0952,
-    "lua": 1.5275,
-    "speedup": 16.05
-   },
-   {
-    "file": "closures.lua",
-    "rust": 0.1669,
-    "lua": 2.3849,
-    "speedup": 14.29
-   }
-  ]
- }
+ "rows": [
+  {
+   "preset": "Minify",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 6.901,
+   "lua_ms": 61.107,
+   "speedup": 8.86,
+   "rust_bytes": 207,
+   "lua_bytes": 118,
+   "size_ratio": 1.754,
+   "rust_samples_ms": [
+    32.261,
+    6.166,
+    6.901
+   ],
+   "lua_samples_ms": [
+    115.906,
+    61.107,
+    56.961
+   ]
+  },
+  {
+   "preset": "Minify",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 7.203,
+   "lua_ms": 63.88,
+   "speedup": 8.87,
+   "rust_bytes": 2298,
+   "lua_bytes": 1595,
+   "size_ratio": 1.441,
+   "rust_samples_ms": [
+    7.59,
+    7.203,
+    7.008
+   ],
+   "lua_samples_ms": [
+    63.88,
+    63.968,
+    62.393
+   ]
+  },
+  {
+   "preset": "Minify",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 5.901,
+   "lua_ms": 56.481,
+   "speedup": 9.57,
+   "rust_bytes": 469,
+   "lua_bytes": 294,
+   "size_ratio": 1.595,
+   "rust_samples_ms": [
+    5.901,
+    5.817,
+    5.931
+   ],
+   "lua_samples_ms": [
+    56.481,
+    57.531,
+    55.142
+   ]
+  },
+  {
+   "preset": "Minify",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 6.535,
+   "lua_ms": 56.277,
+   "speedup": 8.61,
+   "rust_bytes": 290,
+   "lua_bytes": 168,
+   "size_ratio": 1.726,
+   "rust_samples_ms": [
+    5.818,
+    6.733,
+    6.535
+   ],
+   "lua_samples_ms": [
+    53.609,
+    59.076,
+    56.277
+   ]
+  },
+  {
+   "preset": "Minify",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 5.468,
+   "lua_ms": 52.607,
+   "speedup": 9.62,
+   "rust_bytes": 289,
+   "lua_bytes": 222,
+   "size_ratio": 1.302,
+   "rust_samples_ms": [
+    5.522,
+    5.468,
+    5.375
+   ],
+   "lua_samples_ms": [
+    52.607,
+    52.177,
+    52.876
+   ]
+  },
+  {
+   "preset": "Minify",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 5.878,
+   "lua_ms": 55.922,
+   "speedup": 9.51,
+   "rust_bytes": 674,
+   "lua_bytes": 446,
+   "size_ratio": 1.511,
+   "rust_samples_ms": [
+    6.36,
+    5.704,
+    5.878
+   ],
+   "lua_samples_ms": [
+    55.891,
+    55.922,
+    56.884
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 35.565,
+   "lua_ms": 109.439,
+   "speedup": 3.08,
+   "rust_bytes": 30518,
+   "lua_bytes": 4671,
+   "size_ratio": 6.534,
+   "rust_samples_ms": [
+    39.651,
+    34.897,
+    35.565
+   ],
+   "lua_samples_ms": [
+    109.439,
+    112.902,
+    97.458
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 52.757,
+   "lua_ms": 208.653,
+   "speedup": 3.96,
+   "rust_bytes": 50843,
+   "lua_bytes": 13261,
+   "size_ratio": 3.834,
+   "rust_samples_ms": [
+    51.863,
+    52.964,
+    52.757
+   ],
+   "lua_samples_ms": [
+    214.565,
+    207.968,
+    208.653
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 40.744,
+   "lua_ms": 112.913,
+   "speedup": 2.77,
+   "rust_bytes": 37276,
+   "lua_bytes": 5590,
+   "size_ratio": 6.668,
+   "rust_samples_ms": [
+    40.246,
+    42.452,
+    40.744
+   ],
+   "lua_samples_ms": [
+    110.594,
+    112.913,
+    121.598
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 32.659,
+   "lua_ms": 100.257,
+   "speedup": 3.07,
+   "rust_bytes": 30719,
+   "lua_bytes": 5264,
+   "size_ratio": 5.836,
+   "rust_samples_ms": [
+    32.448,
+    32.659,
+    32.777
+   ],
+   "lua_samples_ms": [
+    100.257,
+    100.626,
+    99.744
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 32.112,
+   "lua_ms": 83.424,
+   "speedup": 2.6,
+   "rust_bytes": 29525,
+   "lua_bytes": 3902,
+   "size_ratio": 7.567,
+   "rust_samples_ms": [
+    30.276,
+    32.112,
+    34.117
+   ],
+   "lua_samples_ms": [
+    83.061,
+    83.424,
+    86.202
+   ]
+  },
+  {
+   "preset": "Weak",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 37.032,
+   "lua_ms": 107.079,
+   "speedup": 2.89,
+   "rust_bytes": 34774,
+   "lua_bytes": 5292,
+   "size_ratio": 6.571,
+   "rust_samples_ms": [
+    37.01,
+    37.032,
+    39.268
+   ],
+   "lua_samples_ms": [
+    107.079,
+    112.326,
+    105.663
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 22.872,
+   "lua_ms": 66.621,
+   "speedup": 2.91,
+   "rust_bytes": 21323,
+   "lua_bytes": 2287,
+   "size_ratio": 9.324,
+   "rust_samples_ms": [
+    21.611,
+    23.049,
+    22.872
+   ],
+   "lua_samples_ms": [
+    66.621,
+    67.413,
+    64.842
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 38.428,
+   "lua_ms": 134.833,
+   "speedup": 3.51,
+   "rust_bytes": 41308,
+   "lua_bytes": 10608,
+   "size_ratio": 3.894,
+   "rust_samples_ms": [
+    37.634,
+    38.428,
+    38.533
+   ],
+   "lua_samples_ms": [
+    132.753,
+    134.833,
+    145.358
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 27.421,
+   "lua_ms": 75.497,
+   "speedup": 2.75,
+   "rust_bytes": 28182,
+   "lua_bytes": 3189,
+   "size_ratio": 8.837,
+   "rust_samples_ms": [
+    27.421,
+    28.796,
+    27.289
+   ],
+   "lua_samples_ms": [
+    75.497,
+    75.417,
+    76.012
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 23.414,
+   "lua_ms": 69.484,
+   "speedup": 2.97,
+   "rust_bytes": 21538,
+   "lua_bytes": 2863,
+   "size_ratio": 7.523,
+   "rust_samples_ms": [
+    23.414,
+    25.432,
+    22.211
+   ],
+   "lua_samples_ms": [
+    71.094,
+    69.484,
+    68.17
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 20.178,
+   "lua_ms": 59.318,
+   "speedup": 2.94,
+   "rust_bytes": 20048,
+   "lua_bytes": 1468,
+   "size_ratio": 13.657,
+   "rust_samples_ms": [
+    20.578,
+    20.164,
+    20.178
+   ],
+   "lua_samples_ms": [
+    59.151,
+    60.494,
+    59.318
+   ]
+  },
+  {
+   "preset": "Cff",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 25.632,
+   "lua_ms": 74.49,
+   "speedup": 2.91,
+   "rust_bytes": 25650,
+   "lua_bytes": 2735,
+   "size_ratio": 9.378,
+   "rust_samples_ms": [
+    25.687,
+    25.496,
+    25.632
+   ],
+   "lua_samples_ms": [
+    74.49,
+    76.627,
+    71.511
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 22.295,
+   "lua_ms": 178.481,
+   "speedup": 8.01,
+   "rust_bytes": 21323,
+   "lua_bytes": 12316,
+   "size_ratio": 1.731,
+   "rust_samples_ms": [
+    22.311,
+    22.295,
+    21.634
+   ],
+   "lua_samples_ms": [
+    182.856,
+    170.504,
+    178.481
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 40.528,
+   "lua_ms": 560.217,
+   "speedup": 13.82,
+   "rust_bytes": 41308,
+   "lua_bytes": 44597,
+   "size_ratio": 0.926,
+   "rust_samples_ms": [
+    38.675,
+    41.646,
+    40.528
+   ],
+   "lua_samples_ms": [
+    565.175,
+    560.217,
+    557.46
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 29.011,
+   "lua_ms": 295.312,
+   "speedup": 10.18,
+   "rust_bytes": 28182,
+   "lua_bytes": 22085,
+   "size_ratio": 1.276,
+   "rust_samples_ms": [
+    28.181,
+    31.4,
+    29.011
+   ],
+   "lua_samples_ms": [
+    288.061,
+    299.072,
+    295.312
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 22.968,
+   "lua_ms": 180.154,
+   "speedup": 7.84,
+   "rust_bytes": 21538,
+   "lua_bytes": 12801,
+   "size_ratio": 1.683,
+   "rust_samples_ms": [
+    22.968,
+    23.928,
+    22.009
+   ],
+   "lua_samples_ms": [
+    179.728,
+    180.154,
+    190.662
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 22.205,
+   "lua_ms": 144.542,
+   "speedup": 6.51,
+   "rust_bytes": 20048,
+   "lua_bytes": 9974,
+   "size_ratio": 2.01,
+   "rust_samples_ms": [
+    19.974,
+    22.86,
+    22.205
+   ],
+   "lua_samples_ms": [
+    140.78,
+    153.951,
+    144.542
+   ]
+  },
+  {
+   "preset": "Vmify",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 25.752,
+   "lua_ms": 243.694,
+   "speedup": 9.46,
+   "rust_bytes": 25650,
+   "lua_bytes": 18070,
+   "size_ratio": 1.419,
+   "rust_samples_ms": [
+    26.769,
+    24.888,
+    25.752
+   ],
+   "lua_samples_ms": [
+    243.694,
+    256.843,
+    238.736
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 55.23,
+   "lua_ms": 892.691,
+   "speedup": 16.16,
+   "rust_bytes": 47492,
+   "lua_bytes": 99559,
+   "size_ratio": 0.477,
+   "rust_samples_ms": [
+    56.75,
+    55.23,
+    54.124
+   ],
+   "lua_samples_ms": [
+    892.691,
+    897.174,
+    867.159
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 129.755,
+   "lua_ms": 2172.326,
+   "speedup": 16.74,
+   "rust_bytes": 124431,
+   "lua_bytes": 319686,
+   "size_ratio": 0.389,
+   "rust_samples_ms": [
+    129.755,
+    123.11,
+    129.99
+   ],
+   "lua_samples_ms": [
+    2196.223,
+    2169.802,
+    2172.326
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 81.239,
+   "lua_ms": 1268.05,
+   "speedup": 15.61,
+   "rust_bytes": 74814,
+   "lua_bytes": 169895,
+   "size_ratio": 0.44,
+   "rust_samples_ms": [
+    81.239,
+    79.201,
+    87.988
+   ],
+   "lua_samples_ms": [
+    1268.05,
+    1255.987,
+    1314.139
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 56.69,
+   "lua_ms": 917.615,
+   "speedup": 16.19,
+   "rust_bytes": 49142,
+   "lua_bytes": 104124,
+   "size_ratio": 0.472,
+   "rust_samples_ms": [
+    57.312,
+    56.69,
+    55.975
+   ],
+   "lua_samples_ms": [
+    931.596,
+    917.615,
+    905.631
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 49.348,
+   "lua_ms": 792.005,
+   "speedup": 16.05,
+   "rust_bytes": 42073,
+   "lua_bytes": 82616,
+   "size_ratio": 0.509,
+   "rust_samples_ms": [
+    48.938,
+    53.866,
+    49.348
+   ],
+   "lua_samples_ms": [
+    776.243,
+    792.005,
+    804.588
+   ]
+  },
+  {
+   "preset": "Medium",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 70.764,
+   "lua_ms": 1121.64,
+   "speedup": 15.85,
+   "rust_bytes": 64457,
+   "lua_bytes": 143199,
+   "size_ratio": 0.45,
+   "rust_samples_ms": [
+    68.927,
+    75.883,
+    70.764
+   ],
+   "lua_samples_ms": [
+    1127.694,
+    1121.64,
+    1118.75
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "closures.lua",
+   "source": "tests/closures.lua",
+   "rust_ms": 58.627,
+   "lua_ms": 1258.346,
+   "speedup": 21.46,
+   "rust_bytes": 51007,
+   "lua_bytes": 139111,
+   "size_ratio": 0.367,
+   "rust_samples_ms": [
+    58.969,
+    58.627,
+    56.751
+   ],
+   "lua_samples_ms": [
+    1268.953,
+    1258.346,
+    1255.732
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "leakD-benchmark.lua",
+   "source": "tests/upstream/leakD-benchmark.lua",
+   "rust_ms": 140.471,
+   "lua_ms": 2540.65,
+   "speedup": 18.09,
+   "rust_bytes": 149014,
+   "lua_bytes": 380126,
+   "size_ratio": 0.392,
+   "rust_samples_ms": [
+    139.778,
+    140.471,
+    141.869
+   ],
+   "lua_samples_ms": [
+    2540.65,
+    2536.876,
+    2579.585
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "matrix.lua",
+   "source": "tests/matrix.lua",
+   "rust_ms": 85.28,
+   "lua_ms": 1657.929,
+   "speedup": 19.44,
+   "rust_bytes": 85190,
+   "lua_bytes": 214407,
+   "size_ratio": 0.397,
+   "rust_samples_ms": [
+    84.967,
+    87.017,
+    85.28
+   ],
+   "lua_samples_ms": [
+    1657.929,
+    1664.516,
+    1650.32
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "primes.lua",
+   "source": "tests/primes.lua",
+   "rust_ms": 61.988,
+   "lua_ms": 1272.286,
+   "speedup": 20.52,
+   "rust_bytes": 51962,
+   "lua_bytes": 143827,
+   "size_ratio": 0.361,
+   "rust_samples_ms": [
+    57.84,
+    63.323,
+    61.988
+   ],
+   "lua_samples_ms": [
+    1256.324,
+    1272.286,
+    1272.323
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "script.lua",
+   "source": "../obfuscateur/out/script.lua",
+   "rust_ms": 50.387,
+   "lua_ms": 1156.088,
+   "speedup": 22.94,
+   "rust_bytes": 44657,
+   "lua_bytes": 120872,
+   "size_ratio": 0.369,
+   "rust_samples_ms": [
+    50.811,
+    50.387,
+    50.133
+   ],
+   "lua_samples_ms": [
+    1156.088,
+    1207.957,
+    1152.578
+   ]
+  },
+  {
+   "preset": "Strong",
+   "file": "state-machine.lua",
+   "source": "tests/state-machine.lua",
+   "rust_ms": 76.21,
+   "lua_ms": 1474.855,
+   "speedup": 19.35,
+   "rust_bytes": 74075,
+   "lua_bytes": 182349,
+   "size_ratio": 0.406,
+   "rust_samples_ms": [
+    83.311,
+    74.982,
+    76.21
+   ],
+   "lua_samples_ms": [
+    1464.843,
+    1474.855,
+    1486.675
+   ]
+  }
+ ]
 }

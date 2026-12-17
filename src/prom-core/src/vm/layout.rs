@@ -27,6 +27,7 @@ pub struct Layout {
     pub operands: [usize; 4],
     pub fields: Fields,
     pub count_key: i64,
+    pub line_base: i64,
 }
 
 impl Layout {
@@ -60,11 +61,13 @@ impl Layout {
         };
         // counted tuples also contain positive array indices, keep metadata negative
         let count_key = -rng.range(1024, 16777215);
+        let line_base = ALL.len() as i64 + 1;
         Layout {
             ids,
             operands,
             fields,
             count_key,
+            line_base,
         }
     }
 
@@ -94,6 +97,8 @@ mod tests {
         assert_eq!(a.operands, b.operands);
         assert_eq!(a.fields, b.fields);
         assert_eq!(a.count_key, b.count_key);
+        assert_eq!(a.line_base, b.line_base);
+        assert!(a.line_base > ALL.len() as i64);
         let mut ids: Vec<i64> = a.ids.values().copied().collect();
         ids.sort();
         assert_eq!(ids, (1..=ALL.len() as i64).collect::<Vec<_>>());
@@ -118,7 +123,7 @@ mod tests {
         // a different seed permutes the opcode ids differently
         let c = Layout::new(&mut Rng::new(9876));
         assert_ne!(a.ids, c.ids);
-        assert_eq!(ALL.len(), 61);
+        assert_eq!(ALL.len(), 64);
     }
 
     #[test]

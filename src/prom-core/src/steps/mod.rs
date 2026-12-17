@@ -380,36 +380,25 @@ fn flatten_method(ast: &mut Ast, body: NodeId) {
         case: Option<NodeId>,
         terminal: bool,
         total: usize,
-        cases: &[(Option<NodeId>, bool)],
     ) -> NodeId {
-        let _ = cases;
-        let lhs = ast.add(Kind::Var { sym: state });
-        let rhs = ast.num((idx + 1) as f64);
-        let cond = ast.add(Kind::Eq { lhs, rhs });
         let mut body_stmts = Vec::new();
         if let Some(c) = case {
             body_stmts.push(c);
         }
         if !terminal {
-            let lhs = ast.add(Kind::AssignVar { sym: state });
-            let rhs = if idx + 1 == total {
-                ast.num(0.0)
+            if idx + 1 == total {
+                body_stmts.push(ast.add(Kind::Break { loop_: None }));
             } else {
-                ast.num((idx + 2) as f64)
-            };
-            let next = ast.add(Kind::Assign {
-                lhs: vec![lhs],
-                rhs: vec![rhs],
-            });
-            body_stmts.push(next);
+                let lhs = ast.add(Kind::AssignVar { sym: state });
+                let rhs = ast.num((idx + 2) as f64);
+                let next = ast.add(Kind::Assign {
+                    lhs: vec![lhs],
+                    rhs: vec![rhs],
+                });
+                body_stmts.push(next);
+            }
         }
-        let body = ast.block(body_stmts);
-        ast.add(Kind::If {
-            cond,
-            body,
-            elseifs: Vec::new(),
-            elsebody: None,
-        })
+        ast.block(body_stmts)
     }
 
     fn tree(
@@ -421,8 +410,7 @@ fn flatten_method(ast: &mut Ast, body: NodeId) {
     ) -> NodeId {
         if r - l == 1 {
             let (case, terminal) = cases[l];
-            let node = leaf(ast, state, l, case, terminal, cases.len(), cases);
-            return ast.block(vec![node]);
+            return leaf(ast, state, l, case, terminal, cases.len());
         }
         let mid = (l + r) / 2;
         let left = tree(ast, state, cases, l, mid);
@@ -441,25 +429,11 @@ fn flatten_method(ast: &mut Ast, body: NodeId) {
 
     let cases_ref = cases.clone();
     let tree_block = tree(ast, state, &cases_ref, 0, cases.len());
-    let lhs = ast.add(Kind::Var { sym: state });
-    let zero = ast.num(0.0);
-    let done_cond = ast.add(Kind::Eq { lhs, rhs: zero });
-    let brk = ast.add(Kind::Break { loop_: None });
-    let done_body = ast.block(vec![brk]);
-    let done_if = ast.add(Kind::If {
-        cond: done_cond,
-        body: done_body,
-        elseifs: Vec::new(),
-        elsebody: None,
-    });
-    let mut wstmts = match ast.kind(tree_block).clone() {
-        Kind::Block { stmts } => stmts,
-        _ => Vec::new(),
-    };
-    wstmts.push(done_if);
-    let wbody = ast.block(wstmts);
     let cond = ast.add(Kind::Bool { value: true });
-    let while_node = ast.add(Kind::While { body: wbody, cond });
+    let while_node = ast.add(Kind::While {
+        body: tree_block,
+        cond,
+    });
     let mut out = hoisted;
     out.push(state_decl);
     out.push(while_node);
